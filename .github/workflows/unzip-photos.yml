@@ -1,0 +1,19 @@
+name: Unzip photos
+on:
+  push:
+    paths: ['photos.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o photos.zip
+          rm photos.zip
+          git config user.name "supremeautoworld"
+          git config user.email "supremeinc.7867@gmail.com"
+          git add -A
+          git commit -m "Add vehicle photos" || exit 0
+          git push

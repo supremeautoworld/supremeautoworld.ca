@@ -127,16 +127,11 @@
   .hero .tagline{margin:40px 0 0;font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 8px #000}
   @media(min-width:640px){.hero-inner{min-height:600px}}
 
-  /* Search strip */
-  .search-strip{background:var(--surface2);padding:32px 0}
-  .search-strip h2{font-size:20px;margin:0 0 16px}
-  .search-grid{display:grid;gap:12px}
+  /* Form fields */
   select,input[type="text"],input[type="tel"],input[type="email"],textarea,.calc-fields input{
     width:100%;border:1px solid var(--border);border-radius:3px;background:var(--surface);color:var(--text);
     padding:11px 12px;font-size:16px;min-height:48px}
   textarea{min-height:0}
-  @media(min-width:640px){.search-grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:1024px){.search-grid{grid-template-columns:1fr 1fr 1fr auto}}
 
   /* Inventory */
   .inv-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
@@ -376,109 +371,6 @@
 </section>
 
 <main>
-  <section class="search-strip" id="search" aria-label="Search inventory">
-    <div class="wrap">
-      <h2>Start Your Search</h2>
-      <div class="search-grid">
-        <label><span class="sr-only">Year</span>
-          <select id="filterYear" aria-label="Year"><option value="all">All Years</option></select></label>
-        <label><span class="sr-only">Make</span>
-          <select id="filterMake" aria-label="Make"><option value="all">All Makes</option></select></label>
-        <label><span class="sr-only">Body style</span>
-          <select id="filterBody" aria-label="Body style"><option value="all">All Body Styles</option></select></label>
-        <button type="button" class="btn" id="searchBtn">Search (<span id="matchCount">0</span>) <span aria-hidden="true">›</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="inventory">
-    <div class="wrap">
-      <h2 class="title">Find Your Next Vehicle</h2>
-      <div class="rule" aria-hidden="true"></div>
-      <div class="inv-head">
-        <p class="count"><span id="availableCount">0</span> Vehicles Available</p>
-        <button type="button" class="btn" id="viewAllBtn" style="min-height:44px;padding:8px 28px">View All</button>
-        <div class="inv-tools">
-          <label>Sort
-            <select id="sortSelect" aria-label="Sort vehicles">
-              <option value="featured">Featured</option>
-              <option value="price-asc">Price: low to high</option>
-              <option value="price-desc">Price: high to low</option>
-              <option value="km-asc">Lowest km</option>
-              <option value="year-desc">Newest year</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div class="grid-cars" id="carGrid"></div>
-      <div class="empty" id="emptyState" hidden>
-        <p class="big">No vehicles match your search</p>
-        <p class="lead">Try widening your filters, or call 647-545-6393 — new cars land constantly.</p>
-        <button type="button" class="btn" id="emptyViewAll">View All</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="finance section" id="finance">
-    <div class="wrap two-col">
-      <div>
-        <p class="script">Financing</p>
-        <h2 class="big">Available</h2>
-        <p class="lead" style="color:rgba(255,255,255,.88);max-width:576px">
-          Finance your next vehicle through our financing partner,
-          <strong style="color:#fff">Priority Car Financing</strong>. Apply online in minutes —
-          financing is available on every vehicle on our lot, and your trade-in counts toward your purchase.
-        </p>
-        <ol class="steps">
-          <li>
-            <h3>1. Apply with Priority Car Financing</h3>
-            <p>Tap Apply Now and complete Priority Car Financing's secure credit application.
-               Your application goes straight to Priority Car Financing when you submit it.</p>
-          </li>
-          <li>
-            <h3>2. Enter our dealership name</h3>
-            <p>In the Vehicle Information section, enter <strong>Supreme Auto World Inc</strong> in the
-               Dealership Name field so Priority knows which car and dealer your application is for.</p>
-          </li>
-          <li>
-            <h3>3. We finish the deal together</h3>
-            <p>Priority Car Financing reviews your application and contacts us for the buyer's bill of sale.
-               We prepare it, send it over, and call you with your approval and next steps.</p>
-          </li>
-        </ol>
-        <p style="margin-top:36px">
-          <a class="btn btn-green" href="tel:+16475456393">Call 647-545-6393</a>
-        </p>
-      </div>
-      <div class="panel-light">
-        <h3>Finance Application</h3>
-        <p class="muted">Complete Priority Car Financing's credit application. When you submit it, it goes
-          directly to Priority Car Financing — they review it and email us to provide the
-          buyer's bill of sale for your deal.</p>
-        <p class="important">Important: in the <u>Vehicle Information</u> section, enter
-          “Supreme Auto World Inc” as the Dealership Name.</p>
-        <a class="apply-btn" href="https://www.prioritycarfinancing.ca/credit-application/" target="_blank" rel="noreferrer">
-          Apply with Priority Car Financing <span aria-hidden="true">›</span>
-        </a>
-        <p class="small">Opens Priority Car Financing's secure application in a new tab. Financing is subject
-          to credit approval and Priority Car Financing's terms.</p>
-        <div class="divider">
-          <h4>Not ready to apply? Ask us first</h4>
-          <p class="small">Tell us which vehicle you have in mind and we'll call you back before you apply.</p>
-          <form class="mail-form" data-subject="Financing callback request — Supreme Auto World Inc" novalidate>
-            <label><span class="lab">Your name *</span><input type="text" name="name" autocomplete="name"></label>
-            <label><span class="lab">Phone *</span><input type="tel" name="phone" autocomplete="tel"></label>
-            <label class="span2"><span class="lab">Email (optional)</span><input type="email" name="email" autocomplete="email"></label>
-            <label class="span2"><span class="lab">Which vehicle? Down payment? Anything we should know?</span><textarea name="message" rows="3"></textarea></label>
-            <p class="form-error span2" role="alert"></p>
-            <button type="submit" class="btn span2" style="text-transform:uppercase;letter-spacing:.04em">Request a Callback</button>
-            <p class="form-note span2">Opens your email app addressed to supremeinc.7867@gmail.com — just press send.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="calculator section" id="calculator">
     <div class="wrap">
       <h2 class="title">Auto Loan Payment Calculator</h2>
@@ -540,6 +432,94 @@
           <p class="small">Estimate only — not a financing offer or approval.
             <a href="https://www.scotiabank.com/static-tools/scotiabank/personal/lones-lines/auto-loan-calculator/en/" target="_blank" rel="noreferrer">Open Scotiabank's official Auto Loan Calculator</a>
             to run the same numbers on Scotiabank's site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inventory">
+    <div class="wrap">
+      <h2 class="title">Find Your Next Vehicle</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="inv-head">
+        <p class="count"><span id="availableCount">0</span> Vehicles Available</p>
+        <button type="button" class="btn" id="viewAllBtn" style="min-height:44px;padding:8px 28px">View All</button>
+        <div class="inv-tools">
+          <label>Sort
+            <select id="sortSelect" aria-label="Sort vehicles">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="km-asc">Lowest km</option>
+              <option value="year-desc">Newest year</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid-cars" id="carGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p class="big">No vehicles match your search</p>
+        <p class="lead">Try a different search, or call 647-545-6393 — new cars land constantly.</p>
+        <button type="button" class="btn" id="emptyViewAll">View All</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="finance section" id="finance">
+    <div class="wrap two-col">
+      <div>
+        <p class="script">Financing</p>
+        <h2 class="big">Available</h2>
+        <p class="lead" style="color:rgba(255,255,255,.88);max-width:576px">
+          Finance your next vehicle through our financing partner,
+          <strong style="color:#fff">Priority Car Financing</strong>. Apply online in minutes —
+          financing is available on every vehicle on our lot, and your trade-in counts toward your purchase.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>1. Apply with Priority Car Financing</h3>
+            <p>Tap Apply Now and complete Priority Car Financing's secure credit application.
+               Your application goes straight to Priority Car Financing when you submit it.</p>
+          </li>
+          <li>
+            <h3>2. Enter our dealership name</h3>
+            <p>In the Vehicle Information section, enter <strong>Supreme Auto World Inc</strong> in the
+               Dealership Name field so Priority knows which car and dealer your application is for.</p>
+          </li>
+          <li>
+            <h3>3. We finish the deal together</h3>
+            <p>Priority Car Financing reviews your application and contacts us for the buyer's bill of sale.
+               We prepare it, send it over, and call you with your approval and next steps.</p>
+          </li>
+        </ol>
+        <p style="margin-top:36px">
+          <a class="btn btn-green" href="tel:+16475456393">Call 647-545-6393</a>
+        </p>
+      </div>
+      <div class="panel-light">
+        <h3>Finance Application</h3>
+        <p class="muted">Complete Priority Car Financing's credit application. When you submit it, it goes
+          directly to Priority Car Financing — they review it and email us to provide the
+          buyer's bill of sale for your deal.</p>
+        <p class="important">Important: in the <u>Vehicle Information</u> section, enter
+          “Supreme Auto World Inc” as the Dealership Name.</p>
+        <a class="apply-btn" href="https://www.prioritycarfinancing.ca/credit-application/" target="_blank" rel="noreferrer">
+          Apply with Priority Car Financing <span aria-hidden="true">›</span>
+        </a>
+        <p class="small">Opens Priority Car Financing's secure application in a new tab. Financing is subject
+          to credit approval and Priority Car Financing's terms.</p>
+        <div class="divider">
+          <h4>Not ready to apply? Ask us first</h4>
+          <p class="small">Tell us which vehicle you have in mind and we'll call you back before you apply.</p>
+          <form class="mail-form" data-subject="Financing callback request — Supreme Auto World Inc" novalidate>
+            <label><span class="lab">Your name *</span><input type="text" name="name" autocomplete="name"></label>
+            <label><span class="lab">Phone *</span><input type="tel" name="phone" autocomplete="tel"></label>
+            <label class="span2"><span class="lab">Email (optional)</span><input type="email" name="email" autocomplete="email"></label>
+            <label class="span2"><span class="lab">Which vehicle? Down payment? Anything we should know?</span><textarea name="message" rows="3"></textarea></label>
+            <p class="form-error span2" role="alert"></p>
+            <button type="submit" class="btn span2" style="text-transform:uppercase;letter-spacing:.04em">Request a Callback</button>
+            <p class="form-note span2">Opens your email app addressed to supremeinc.7867@gmail.com — just press send.</p>
+          </form>
         </div>
       </div>
     </div>
@@ -808,32 +788,11 @@
     }
   });
 
-  /* Filters */
-  var filters = { q: "", year: "all", make: "all", body: "all" };
-  function fillSelect(el, values){
-    values.forEach(function(v){
-      var o = document.createElement("option");
-      o.value = v; o.textContent = v;
-      el.appendChild(o);
-    });
-  }
-  function unique(key){
-    var seen = {}, out = [];
-    VEHICLES.forEach(function(v){
-      var val = v[key];
-      if (val && !seen[val]){ seen[val] = true; out.push(val); }
-    });
-    return out;
-  }
-  fillSelect($("filterYear"), unique("year").sort(function(a,b){ return b - a; }));
-  fillSelect($("filterMake"), unique("make").sort());
-  fillSelect($("filterBody"), unique("bodyType").sort());
+  /* Hero search filter */
+  var filters = { q: "" };
 
   function filtered(){
     var list = VEHICLES.slice();
-    if (filters.year !== "all") list = list.filter(function(v){ return v.year === Number(filters.year); });
-    if (filters.make !== "all") list = list.filter(function(v){ return v.make === filters.make; });
-    if (filters.body !== "all") list = list.filter(function(v){ return v.bodyType === filters.body; });
     var needle = filters.q.trim().toLowerCase();
     if (needle){
       list = list.filter(function(v){
@@ -850,7 +809,6 @@
 
   function renderCars(){
     var list = filtered();
-    $("matchCount").textContent = list.length;
     $("availableCount").textContent = VEHICLES.length;
     $("heroCount").textContent = VEHICLES.length + " Vehicles in Stock";
     $("emptyState").hidden = list.length !== 0;
@@ -879,16 +837,11 @@
     }).join("");
   }
 
-  $("filterYear").addEventListener("change", function(){ filters.year = this.value; renderCars(); });
-  $("filterMake").addEventListener("change", function(){ filters.make = this.value; renderCars(); });
-  $("filterBody").addEventListener("change", function(){ filters.body = this.value; renderCars(); });
   $("sortSelect").addEventListener("change", renderCars);
   $("heroSearch").addEventListener("input", function(){ filters.q = this.value; renderCars(); });
   $("heroSearchForm").addEventListener("submit", function(e){ e.preventDefault(); scrollToId("inventory"); });
-  $("searchBtn").addEventListener("click", function(){ scrollToId("inventory"); });
   function viewAll(){
-    filters = { q: "", year: "all", make: "all", body: "all" };
-    $("filterYear").value = "all"; $("filterMake").value = "all"; $("filterBody").value = "all";
+    filters = { q: "" };
     $("heroSearch").value = "";
     renderCars();
   }

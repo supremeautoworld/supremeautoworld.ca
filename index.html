@@ -89,7 +89,7 @@
   /* Nav */
   nav.mainnav{position:sticky;top:0;z-index:30;background:var(--nav);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
   .nav-row{display:flex;align-items:center;min-height:52px}
-  .menu-btn{display:flex;align-items:center;gap:8px;min-height:48px;background:none;border:0;color:#fff;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:0 4px}
+  .menu-btn{display:flex;align-items:center;gap:10px;min-height:56px;background:linear-gradient(135deg,#ffe27a,#f5b301 45%,#c9a227);border:2px solid #fff3b0;border-radius:14px;color:#000;font-size:1.15rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:10px 26px;margin:8px 0;box-shadow:0 0 22px rgba(245,179,1,.85),0 4px 14px rgba(0,0,0,.6);cursor:pointer;animation:menuPulse 1.6s ease-in-out infinite}@keyframes menuPulse{0%,100%{box-shadow:0 0 14px rgba(245,179,1,.6)}50%{box-shadow:0 0 30px rgba(255,210,60,1)}}
   .nav-links{display:none;list-style:none;margin:0;padding:0;flex:1;justify-content:center}
   .nav-links a{display:block;padding:16px 15px;font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
   .nav-links a:hover{background:rgba(0,0,0,.45);color:var(--gold)}
@@ -100,7 +100,7 @@
   .mobile-links{display:none;list-style:none;margin:0;padding:0 0 76px;border-top:1px solid rgba(255,255,255,.1);
     max-height:calc(100dvh - 64px);overflow-y:auto}
   .mobile-links.open{display:block}
-  .mobile-links a{display:flex;align-items:center;min-height:48px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+  .mobile-links a{display:flex;align-items:center;justify-content:space-between;min-height:58px;font-size:1.05rem;font-weight:700;letter-spacing:.02em;text-decoration:none;color:#fff;background:#1c1c1c;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:0 18px;margin:8px 0}.mobile-links a:active{background:#c9a227;color:#000}
   @media(min-width:1024px){
     .menu-btn{display:none}
     .nav-links{display:flex}
@@ -323,7 +323,7 @@
   <div class="wrap">
     <div class="nav-row">
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileLinks">
-        <span aria-hidden="true" id="menuIcon">☰</span> Menu
+        <span aria-hidden="true" id="menuIcon">☰</span> MENU ▾
       </button>
       <ul class="nav-links">
         <li><a href="#top">Home</a></li>
@@ -340,14 +340,16 @@
       </div>
     </div>
     <ul class="mobile-links" id="mobileLinks">
-      <li><a href="#top">Home</a></li>
-      <li><a href="#inventory">Pre-Owned</a></li>
-      <li><a href="#finance">Finance</a></li>
-      <li><a href="#warranty">Warranty</a></li>
-      <li><a href="#cash-offer">Get My Cash Offer</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#calculator">Calculator</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#top">🏠 Home <span>›</span></a></li>
+      <li><a href="#inventory">🚗 Cars for Sale <span>›</span></a></li>
+      <li><a href="#calculator">🧮 Loan Calculator <span>›</span></a></li>
+      <li><a href="#cash-offer">💰 Get My Cash Offer <span>›</span></a></li>
+      <li><a href="#finance">✅ Apply for Financing <span>›</span></a></li>
+      <li><a href="#shipping">🚢 Buy • Sell • Ship Worldwide <span>›</span></a></li>
+      <li><a href="#warranty">🛡️ Warranty &amp; Referral <span>›</span></a></li>
+      <li><a href="#about">⭐ Reviews &amp; About <span>›</span></a></li>
+      <li><a href="#contact">📍 Contact &amp; Location <span>›</span></a></li>
+      <li><a href="tel:+16475456393">📞 Call Now: 647-545-6393 <span>›</span></a></li>
     </ul>
   </div>
 </nav>

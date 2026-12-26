@@ -19,7 +19,7 @@
     --cream:#f7f4ec; --ink:#171717; --ink-dim:#55534c;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}body{overflow-x:hidden;max-width:100vw}
   body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;line-height:1.5;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   img{max-width:100%;display:block}
@@ -296,7 +296,7 @@
   <div class="logo-banner">
     <img class="logo-fill" src="assets/supreme-logo.webp" alt="" aria-hidden="true">
     <img class="logo-main" src="assets/supreme-logo.webp" alt="Supreme Auto World Inc — Buy Sell Ship Worldwide">
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:96vw;box-sizing:border-box;padding:0 8px"><a class="logo-scroll" href="#inventory">View Inventory <span aria-hidden="true">↓</span></a><button type="button" onclick="var b=document.getElementById('menuBtn');document.querySelector('nav.mainnav').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(b&&b.getAttribute('aria-expanded')!=='true')b.click()},450)" style="background:linear-gradient(135deg,#ffe27a,#f5b301 45%,#c9a227);border:2px solid #fff3b0;border-radius:14px;color:#000;font-size:1.15rem;font-weight:900;letter-spacing:.08em;padding:12px 20px;max-width:46vw;box-shadow:0 0 24px rgba(245,179,1,.9);cursor:pointer">☰ MENU ▾</button></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:96vw;box-sizing:border-box;padding:0 8px"><a class="logo-scroll" style="position:static;transform:none" href="#inventory">View Inventory <span aria-hidden="true">↓</span></a><button type="button" onclick="var b=document.getElementById('menuBtn');document.querySelector('nav.mainnav').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(b&&b.getAttribute('aria-expanded')!=='true')b.click()},450)" style="background:linear-gradient(135deg,#ffe27a,#f5b301 45%,#c9a227);border:2px solid #fff3b0;border-radius:14px;color:#000;font-size:1.15rem;font-weight:900;letter-spacing:.08em;padding:12px 20px;max-width:46vw;box-shadow:0 0 24px rgba(245,179,1,.9);cursor:pointer">☰ MENU ▾</button></div>
   </div>
   <div class="wrap topbar-info">
     <div class="top-contact">

@@ -733,12 +733,12 @@ document.getElementById('cashOfferForm').addEventListener('submit',function(e){e
       <dl class="spec-grid" id="dialogSpecs"></dl>
       <div class="dialog-actions">
         <a class="btn" href="tel:+16475456393">Call 647-545-6393</a>
-        <a class="btn btn-outline" id="dialogEmail" href="mailto:supremeinc.7867@gmail.com">Email Us</a>
+        <a class="btn flashgold" id="dialogEmail" href="mailto:supremeinc.7867@gmail.com">✉️ Inquire About This Vehicle</a>
         <a class="btn btn-green" href="https://www.prioritycarfinancing.ca/credit-application/" target="_blank" rel="noreferrer">Apply for Financing</a>
         <button type="button" class="btn btn-outline" id="dialogCalc">Estimate My Payment</button>
       </div>
       <div class="ask">
-        <h3>Ask About This Car</h3>
+        <h3>Inquire About This Vehicle</h3>
         <form class="mail-form" id="dialogForm" data-subject="Vehicle enquiry — Supreme Auto World Inc" novalidate>
           <label><span class="lab">Your name *</span><input type="text" name="name" autocomplete="name"></label>
           <label><span class="lab">Phone *</span><input type="tel" name="phone" autocomplete="tel"></label>
@@ -1451,7 +1451,7 @@ document.getElementById('cashOfferForm').addEventListener('submit',function(e){e
     $("dialogPrice").textContent = money(v.price);
     $("dialogDesc").style.whiteSpace = "pre-line";
     $("dialogDesc").textContent = v.description;
-    $("dialogEmail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Enquiry: " + title(v));
+    $("dialogEmail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Inquiry: " + title(v) + " - " + money(v.price)) + "&body=" + encodeURIComponent("Hi Supreme Auto World Inc,\n\nI am inquiring about this vehicle:\n" + title(v) + "\nPrice: " + money(v.price) + "\nKilometres: " + (v.km||"") + "\n\nMy name: \nMy phone: \nMy question: ");
     $("dialogForm").setAttribute("data-subject", "Enquiry: " + title(v) + " — Supreme Auto World Inc");
     var img = $("dialogImg");
     if (v.photos.length){

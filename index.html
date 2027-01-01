@@ -422,14 +422,12 @@
         <div class="panel-light result" aria-live="polite">
           <p class="cap">Total amount to be financed</p>
           <p class="financed" id="resFinanced">$0.00</p>
-          <p class="cap" style="margin-top:24px">Estimated monthly payment</p>
-          <p class="monthly" id="resMonthly">$0.00</p>
-          <dl>
-            <div><dt>Bi-weekly payment</dt><dd id="resBiweekly">$0.00</dd></div>
-            <div><dt>Weekly payment</dt><dd id="resWeekly">$0.00</dd></div>
-            <div><dt>Sales tax included above</dt><dd id="resTax">$0.00</dd></div>
-            <div><dt id="resInterestLabel">Total interest over 60 months</dt><dd id="resInterest">$0.00</dd></div>
-          </dl>
+          <p class="cap" style="margin-top:24px">With the following payments:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;font-weight:700;margin:12px 0 6px"><span>Payment Frequency</span><span>Payment Amount</span><span>Total Interest</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;align-items:center;background:rgba(255,255,255,.06);padding:14px 6px;border-radius:10px;margin:6px 0"><span>Monthly</span><strong class="monthly" id="resMonthly" style="font-size:28px">$0.00</strong><span id="resInterest">$0.00</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;align-items:center;background:rgba(255,255,255,.06);padding:14px 6px;border-radius:10px;margin:6px 0"><span>Bi-weekly</span><strong id="resBiweekly" style="font-size:24px;color:var(--accent)">$0.00</strong><span id="resInterestBi">$0.00</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;align-items:center;background:rgba(255,255,255,.06);padding:14px 6px;border-radius:10px;margin:6px 0"><span>Weekly</span><strong id="resWeekly" style="font-size:24px;color:var(--accent)">$0.00</strong><span id="resInterestWk">$0.00</span></div>
+          <dl><div><dt>Sales tax included above</dt><dd id="resTax">$0.00</dd></div><div><dt id="resInterestLabel">Total interest over 60 months</dt><dd>See table above</dd></div></dl>
           <a class="apply-btn" href="https://www.prioritycarfinancing.ca/credit-application/" target="_blank" rel="noreferrer">
             Apply for Financing <span aria-hidden="true">›</span>
           </a>
@@ -1756,12 +1754,17 @@ document.getElementById('cashOfferForm').addEventListener('submit',function(e){e
     var monthly = paymentFor(financed, rate, 12, months);
     $("resFinanced").textContent = cad2(financed);
     $("resMonthly").textContent = cad2(monthly);
-    $("resBiweekly").textContent = cad2(paymentFor(financed, rate, 26, months * 26 / 12));
-    $("resWeekly").textContent = cad2(paymentFor(financed, rate, 52, months * 52 / 12));
+    var bi = paymentFor(financed, rate, 26, months * 26 / 12);
+    var wk = paymentFor(financed, rate, 52, months * 52 / 12);
+    $("resBiweekly").textContent = cad2(bi);
+    $("resWeekly").textContent = cad2(wk);
+    $("resInterestBi").textContent = cad2(Math.max(0, bi * months * 26 / 12 - financed));
+    $("resInterestWk").textContent = cad2(Math.max(0, wk * months * 52 / 12 - financed));
     $("resTax").textContent = cad2(tax);
     $("resInterestLabel").textContent = "Total interest over " + months + " months";
     $("resInterest").textContent = cad2(Math.max(0, monthly * months - financed));
   }
+  updateCalc();
   ["calcPrice","calcTrade","calcBalance","calcDown","calcMonths","calcTax","calcRate"].forEach(function(id){
     $(id).addEventListener("input", function(){
       if (id === "calcPrice") calcCar.value = "";
